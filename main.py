@@ -4,7 +4,7 @@
 Writes one PNG (1024x1024, under 1 MiB) to /output/entry.png.
 
 Standard library only.  All news text is embedded below; the type is set
-from a bitmap atlas (fontdata.py) rasterized from the system DejaVu faces
+from a bitmap atlas (fontdata_b64.py) rasterized from the system DejaVu faces
 at build time, so the program needs no network and no font files at run
 time.  The PNG is encoded by hand (zlib + struct).
 """
@@ -18,7 +18,7 @@ import zlib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import fontdata  # noqa: E402  (generated atlas, see tools/gen_font.py)
+import fontdata_b64  # noqa: E402  (packed atlas, see tools/pack_font.py)
 
 MASTER = 64.0  # atlas master size, px
 W, H = 1024, 1024
@@ -37,7 +37,7 @@ PANEL = (238, 232, 214)
 
 # ---------------------------------------------------------------- atlas / type
 def _load_atlas():
-    blob = base64.b85decode("".join(fontdata.ATLAS_B85))
+    blob = base64.b64decode(fontdata_b64.BLOB)
     assert blob[:8] == b"FATLAS1\n", "bad atlas magic"
     raw = zlib.decompress(blob[8:])
     data = json.loads(raw)
