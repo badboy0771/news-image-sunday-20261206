@@ -1,0 +1,13 @@
+# build artifacts and local previews (not part of the entry)
+preview-*.png
+crop-*.png
+output/
+__pycache__/
+*.pyc
+
+# competition kit (not part of the entry)
+u-nenkmaulana98-ops-today-s-news-in-one-image-sum-up-b7b495f1-kit/
+kit.tar.gz
+
+# coordinator working notes, not part of the entry
+coordinator-brief.txt
